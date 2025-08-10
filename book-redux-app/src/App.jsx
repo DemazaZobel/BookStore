@@ -1,16 +1,35 @@
 import React from 'react';
-import BookForm from './components/BookForm';
-import BookList from './components/BookList';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import BookDetail from './pages/BookDetail';
+import Profile from './pages/Profile';
+import AdminDashboard from './pages/AdminDashboard';
+import PrivateRoute from './components/PrivateRoute';
+import Navbar from './components/Navbar';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-md p-6 w-full max-w-xl">
-        <h1 className="text-2xl font-bold mb-6 text-center">📚 Book Library</h1>
-        <BookForm />
-        <BookList />
-      </div>
-    </div>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/books/:id" element={<BookDetail />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Protected user routes */}
+        <Route element={<PrivateRoute />}>
+          <Route path="/profile" element={<Profile />} />
+        </Route>
+
+        {/* Protected admin routes */}
+        <Route element={<PrivateRoute adminOnly={true} />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

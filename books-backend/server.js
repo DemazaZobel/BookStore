@@ -1,19 +1,14 @@
-// server.js or index.js
-import express from "express";
-import cors from "cors";
-import bookRoutes from "./routes/books.js";
-import { db } from "./config/db.js";
+import app from "./app.js";
+import  sequelize  from "./config/db.js";
+import "./models/index.js"; // ⬅ Import models & associations here
 
-const app = express();
-app.use(cors());
-app.use(express.json());
-app.use("/api/books", bookRoutes);
+const PORT = process.env.PORT || 4000;
 
-const PORT = 5000;
-
-db.sync().then(() => {
-  console.log("Database synced");
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-}).catch((err) => {
-  console.error("Database connection failed:", err);
-});
+sequelize.sync()
+  .then(() => {
+    console.log("✅ Database synced");
+    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+  })
+  .catch((err) => {
+    console.error("❌ Database connection failed:", err);
+  });

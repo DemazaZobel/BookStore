@@ -1,13 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
-import './index.css';
-
+import App from './App';
 import { Provider } from 'react-redux';
-import { store } from './app/store';
+import store from './app/store';
+import { QueryClientProvider } from 'react-query';
+import queryClient from './api/reactQueryClient';
+import 'antd/dist/reset.css'; // Ant Design styles reset
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <Provider store={store}>
-    <App />
-  </Provider>
+  <React.StrictMode>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </Provider>
+  </React.StrictMode>
 );

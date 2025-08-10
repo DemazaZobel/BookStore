@@ -1,16 +1,34 @@
 import express from "express";
 import cors from "cors";
-import booksRoutes from "./routes/books.js";
+import userRoutes from "./routes/userRoutes.js";
+import authRoutes from "./routes/auth.js";
+import bookRoutes from "./routes/bookRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-app.use('/api/books', booksRoutes);
+// Static folder for uploads
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-app.get('/', (req, res) => {
-  res.send('Books API is running');
+// Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/books", bookRoutes);
+
+// Mount reviews nested under books
+app.use("/api/books/:bookId/reviews", reviewRoutes);
+
+app.get("/", (req, res) => {
+  res.send("Books API is running");
 });
 
-module.exports = app;
+export default app;
